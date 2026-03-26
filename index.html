@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Royal Birthday Memory Book</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(120deg, #89f7fe, #66a6ff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* ✨ GOLD GLITTER */
+body::before {
+  content: "";
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(gold 1px, transparent 1px);
+  background-size: 25px 25px;
+  animation: sparkle 4s linear infinite;
+  opacity: 0.3;
+}
+
+@keyframes sparkle {
+  from { transform: translateY(0); }
+  to { transform: translateY(-30px); }
+}
+
+.book {
+  width: 380px;
+  height: 520px;
+  perspective: 1500px;
+  position: relative;
+}
+
+.page {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  transform-origin: left;
+  transform-style: preserve-3d;
+  transition: transform 1s;
+}
+
+.page.flip {
+  transform: rotateY(-180deg);
+}
+
+.front, .back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.front {
+  background: linear-gradient(135deg, #d4af37, #ffd700);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.front h1 {
+  font-size: 26px;
+}
+
+.back {
+  background: #fff;
+  transform: rotateY(180deg);
+  text-align: center;
+  padding: 20px;
+}
+
+img {
+  width: 230px;
+  height: 230px;
+  object-fit: contain;
+  border-radius: 15px;
+  margin-top: 40px;
+}
+
+.caption {
+  margin-top: 15px;
+  font-size: 15px;
+  color: #333;
+}
+
+.nav {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 20px;
+  background: gold;
+  cursor: pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="book">
+
+  <!-- PAGE 1 -->
+  <div class="page" id="page1">
+    <div class="front">
+      <h1>🎂 Happy Birthday Little Star 🌟</h1>
+      <h3>Click Next to open your memory book</h3>
+    </div>
+    <div class="back">
+      <img src="baby1.jpg">
+      <div class="caption">Our little bundle of joy 💙
+       <br> With the sweetest smile that melts our hearts every day!🎀</div>
+    </div>
+  </div>
+
+  <!-- PAGE 2 -->
+  <div class="page" id="page2">
+    <div class="front">
+      <img src="baby2.jpg">
+      <div class="caption">Cute moments we treasure forever 🧸<br>
+  It's amazing how much love and happiness you bring into our lives! 🌈</div>
+    </div>
+    <div class="back">
+      <img src="baby3.jpg">
+      <div class="caption">Growing with love every day ❤️
+    We can't wait to see all the wonderful things you'll do as you grow up! 🌟
+    Wishing you a lifetime of happiness and love, our precious little one! 🎉</div>
+    </div>
+  </div>
+
+</div>
+
+<div class="nav">
+  <button onclick="prevPage()">⬅</button>
+  <button onclick="nextPage()">➡</button>
+</div>
+
+<script>
+let current = 0;
+const pages = document.querySelectorAll('.page');
+
+function nextPage() {
+  if (current < pages.length) {
+    pages[current].classList.add('flip');
+    current++;
+  }
+}
+
+function prevPage() {
+  if (current > 0) {
+    current--;
+    pages[current].classList.remove('flip');
+  }
+}
+</script>
+
+</body>
+</html>
+
+
